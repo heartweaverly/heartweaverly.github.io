@@ -3,33 +3,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Bodasingi's Wedding Invitation — Mohana Sai & Lakshmi Chaitanya</title>
-  <meta name="description" content="Sri. Bodasingi Krishna & Smt. Satyavathi cordially invite you to the wedding of Mohana Sai & Lakshmi Chaitanya on Dec 18, 2026." />
+  <title>Mohan & Chaitanya — Written in the Stars</title>
+  <meta name="description" content="Together with their families, Mohan Sai & Lakshmi Chaitanya invite you to celebrate their wedding on December 18, 2026." />
 
-  <!-- Google Fonts: Royal Heritage Typography -->
+  <!-- Google Fonts: Luxury Celestial Editorial Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 
-  <!-- Three.js for 3D Sacred Purna Kalasham & Talambralu Scene -->
+  <!-- Three.js for Full-Screen Interactive 3D Starfield & Celestial Ring -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
   <style>
     :root {
-      --pasupu: #F4A900;
-      --pasupu-bright: #FFD24C;
-      --kumkum: #A8131B;
-      --kumkum-deep: #6E080E;
-      --kondapalli-teal: #0B4F4A;
-      --kondapalli-dark: #062E2B;
-      --pattu-cream: #FFF9ED;
-      --khadi-paper: #FBF1DC;
-      --brass-gold: #D49B27;
-      --brass-light: #F7DF94;
-      --ink-brown: #2D160B;
-      --ink-muted: #5E3A24;
-      --radius-lg: 22px;
-      --shadow-royal: 0 18px 45px rgba(45, 22, 11, 0.22);
+      --bg-void: #040711;
+      --bg-nebula: #0A1128;
+      --glass-card: rgba(12, 19, 44, 0.56);
+      --glass-border: rgba(232, 203, 145, 0.24);
+      --champagne: #E8CB91;
+      --champagne-light: #FFF3D6;
+      --starlight: #F7F9FF;
+      --slate-muted: #9BA6C4;
+      --accent-glow: rgba(232, 203, 145, 0.28);
     }
 
     * {
@@ -41,660 +36,505 @@
 
     html {
       scroll-behavior: smooth;
+      background-color: var(--bg-void);
     }
 
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: var(--pattu-cream);
-      color: var(--ink-brown);
+      background: radial-gradient(ellipse at top, #0D1838 0%, #040711 65%, #02040A 100%);
+      color: var(--starlight);
       overflow-x: hidden;
-      background-image:
-        radial-gradient(rgba(168, 19, 27, 0.11) 1.3px, transparent 1.3px),
-        radial-gradient(rgba(212, 155, 39, 0.14) 1.3px, var(--pattu-cream) 1.3px);
-      background-size: 36px 36px;
-      background-position: 0 0, 18px 18px;
+      min-height: 100vh;
     }
 
-    .royal-serif {
-      font-family: 'Cinzel Decorative', serif;
+    .serif-display {
+      font-family: 'Cinzel', serif;
+      letter-spacing: 0.08em;
     }
 
-    .elegant-serif {
+    .serif-italic {
       font-family: 'Cormorant Garamond', serif;
     }
 
-    /* ==================== 3D INVITATION OPENING GATE ==================== */
-    #opening-gate {
+    /* ==================== FULLSCREEN 3D STARFIELD CANVAS ==================== */
+    #cosmos-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* ==================== ELEGANT MINIMALIST OPENING VEIL ==================== */
+    #opening-veil {
       position: fixed;
       inset: 0;
       z-index: 9999;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      perspective: 1800px;
-      background: radial-gradient(circle at center, #7A0910 0%, #3A0306 100%);
-      transition: opacity 0.85s ease, visibility 0.85s ease;
+      padding: 24px;
+      text-align: center;
+      background: radial-gradient(circle at center, rgba(13, 23, 56, 0.88) 0%, rgba(3, 6, 16, 0.97) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      transition: opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1), transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    #opening-gate.opening {
-      background: transparent;
-      pointer-events: none;
-    }
-
-    #opening-gate.opened {
+    #opening-veil.dissolving {
       opacity: 0;
-      visibility: hidden;
+      transform: scale(1.06);
       pointer-events: none;
+    }
+
+    #opening-veil.hidden {
       display: none;
     }
 
-    .silk-door {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      width: 50%;
-      background:
-        repeating-linear-gradient(45deg, rgba(255, 210, 76, 0.06) 0px, rgba(255, 210, 76, 0.06) 2px, transparent 2px, transparent 12px),
-        linear-gradient(135deg, #8B0D14 0%, #5B050A 100%);
-      border: 3px solid var(--brass-gold);
-      transition: transform 1.25s cubic-bezier(0.77, 0, 0.175, 1);
-      box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.65);
-      will-change: transform;
-    }
-
-    .silk-door.left {
-      left: 0;
-      transform-origin: left center;
-      border-right: 2px solid var(--pasupu-bright);
-    }
-
-    .silk-door.right {
-      right: 0;
-      transform-origin: right center;
-      border-left: 2px solid var(--pasupu-bright);
-    }
-
-    #opening-gate.opening .silk-door.left {
-      transform: rotateY(-108deg);
-    }
-
-    #opening-gate.opening .silk-door.right {
-      transform: rotateY(108deg);
-    }
-
-    .gate-medallion {
+    .veil-orbit {
+      width: 110px;
+      height: 110px;
+      margin-bottom: 26px;
       position: relative;
-      z-index: 10;
-      width: min(92vw, 440px);
-      background: linear-gradient(165deg, #FFF9ED 0%, #F8E5BE 100%);
-      border: 3px solid var(--brass-gold);
-      border-radius: 26px;
-      padding: 28px 22px;
-      text-align: center;
-      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.7), 0 0 0 8px rgba(212, 155, 39, 0.25);
-      transition: transform 0.7s ease, opacity 0.6s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    #opening-gate.opening .gate-medallion {
-      transform: scale(0.84) translateY(-20px);
-      opacity: 0;
+    .veil-orbit svg {
+      width: 100%;
+      height: 100%;
+      animation: slowSpin 24s linear infinite;
     }
 
-    .gate-mantra {
-      color: var(--kumkum);
-      font-weight: 700;
-      font-size: 0.82rem;
-      letter-spacing: 1.5px;
+    @keyframes slowSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .veil-kicker {
+      font-size: 0.72rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--champagne);
+      margin-bottom: 14px;
+      opacity: 0.9;
+    }
+
+    .veil-names {
+      font-size: clamp(2rem, 7vw, 3.6rem);
+      font-weight: 500;
+      color: var(--starlight);
+      line-height: 1.2;
+      text-shadow: 0 0 36px rgba(232, 203, 145, 0.35);
+    }
+
+    .veil-names span {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-weight: 400;
+      color: var(--champagne);
+      font-size: 0.8em;
+      margin: 0 10px;
+    }
+
+    .veil-date {
+      margin-top: 14px;
+      font-size: 0.86rem;
+      letter-spacing: 0.2em;
+      color: var(--slate-muted);
       text-transform: uppercase;
     }
 
-    .gate-emblem {
-      width: 78px;
-      height: 78px;
-      margin: 14px auto;
-      border-radius: 50%;
-      background: radial-gradient(circle, var(--kumkum) 0%, var(--kumkum-deep) 100%);
-      border: 3px solid var(--brass-gold);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--pasupu-bright);
-      font-size: 1.9rem;
-      box-shadow: 0 8px 22px rgba(168, 19, 27, 0.35);
-      animation: pulseGlow 2.4s infinite ease-in-out;
-    }
-
-    @keyframes pulseGlow {
-      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(244, 169, 0, 0.55); }
-      50% { transform: scale(1.05); box-shadow: 0 0 0 12px rgba(244, 169, 0, 0); }
-    }
-
-    .open-btn {
-      margin-top: 18px;
-      width: 100%;
-      padding: 15px 22px;
-      border: none;
+    .open-invite-btn {
+      margin-top: 34px;
+      padding: 15px 38px;
       border-radius: 999px;
-      background: linear-gradient(135deg, var(--kumkum) 0%, #D91E2A 50%, var(--kumkum-deep) 100%);
-      color: #FFF9ED;
-      font-weight: 700;
-      font-size: 1rem;
+      background: rgba(232, 203, 145, 0.12);
+      border: 1px solid rgba(232, 203, 145, 0.55);
+      color: var(--champagne-light);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
       cursor: pointer;
-      border: 2px solid var(--pasupu-bright);
-      box-shadow: 0 10px 25px rgba(168, 19, 27, 0.45);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 0 30px rgba(232, 203, 145, 0.16);
+      transition: all 0.35s ease;
       touch-action: manipulation;
     }
 
-    .open-btn:hover {
+    .open-invite-btn:hover {
+      background: var(--champagne);
+      color: #050814;
+      box-shadow: 0 0 40px rgba(232, 203, 145, 0.45);
       transform: translateY(-2px);
-      box-shadow: 0 14px 30px rgba(168, 19, 27, 0.55);
-    }
-
-    /* ==================== MANGO LEAF TORANAM TOP BANNER ==================== */
-    .toranam-strip {
-      position: sticky;
-      top: 0;
-      z-index: 80;
-      width: 100%;
-      height: 36px;
-      background: linear-gradient(90deg, var(--kumkum-deep), var(--kumkum), var(--kumkum-deep));
-      border-bottom: 2px solid var(--brass-gold);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 14px;
-      color: var(--pasupu-bright);
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.8px;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
-    }
-
-    .toranam-leaves {
-      width: 100%;
-      overflow: hidden;
-      line-height: 0;
-      pointer-events: none;
     }
 
     /* ==================== FLOATING CONTROLS ==================== */
-    .floating-bar {
+    .floating-controls {
       position: fixed;
-      bottom: 16px;
-      right: 16px;
-      z-index: 95;
+      bottom: 20px;
+      right: 20px;
+      z-index: 90;
       display: flex;
-      flex-direction: column;
       gap: 10px;
     }
 
-    .fab-btn {
-      display: flex;
+    .glass-pill-btn {
+      display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 11px 16px;
+      gap: 7px;
+      padding: 10px 16px;
       border-radius: 999px;
-      border: 2px solid var(--brass-gold);
-      background: rgba(110, 8, 14, 0.94);
-      color: var(--pasupu-bright);
-      font-weight: 700;
-      font-size: 0.82rem;
+      background: rgba(10, 17, 40, 0.72);
+      border: 1px solid var(--glass-border);
+      color: var(--champagne-light);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       cursor: pointer;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
-      backdrop-filter: blur(8px);
-      transition: transform 0.2s ease;
+      transition: all 0.25s ease;
     }
 
-    .fab-btn:hover {
-      transform: scale(1.04);
+    .glass-pill-btn:hover {
+      border-color: var(--champagne);
+      background: rgba(232, 203, 145, 0.16);
     }
 
-    .fab-btn.teal {
-      background: rgba(6, 46, 43, 0.94);
-    }
-
-    /* ==================== MAIN CONTAINER ==================== */
-    .container {
-      max-width: 920px;
-      margin: 0 auto;
-      padding: 14px 16px 96px;
-    }
-
-    /* ==================== HERO CARD & GOPURAM PORTRAIT ==================== */
-    .hero-card {
-      position: relative;
-      background: linear-gradient(180deg, #FFFDF7 0%, #FBEBD0 100%);
-      border: 3px solid var(--brass-gold);
-      border-radius: 28px;
-      padding: 28px 20px 34px;
-      text-align: center;
-      box-shadow: var(--shadow-royal);
-      overflow: hidden;
-      margin-bottom: 24px;
-    }
-
-    .hero-card::before {
-      content: "";
-      position: absolute;
-      inset: 8px;
-      border: 1.5px dashed rgba(168, 19, 27, 0.35);
-      border-radius: 20px;
-      pointer-events: none;
-    }
-
-    .auspicious-header {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      color: var(--kumkum);
-      font-weight: 700;
-      font-size: 0.85rem;
-      letter-spacing: 1.6px;
-      margin-bottom: 10px;
-    }
-
-    .sloka-box {
-      max-width: 680px;
-      margin: 10px auto 18px;
-      padding: 12px 16px;
-      background: rgba(244, 169, 0, 0.12);
-      border-left: 4px solid var(--kumkum);
-      border-right: 4px solid var(--kumkum);
-      border-radius: 12px;
-      color: var(--ink-brown);
-      font-size: 1.05rem;
-      font-style: italic;
-    }
-
-    /* Temple Gopuram Arch Photo Frame */
-    .gopuram-frame-wrap {
-      position: relative;
-      width: min(82vw, 310px);
-      margin: 18px auto 22px;
-    }
-
-    .mandala-halo {
-      position: absolute;
-      top: -18px;
-      left: 50%;
-      width: 280px;
-      height: 280px;
-      transform: translateX(-50%);
-      border-radius: 50%;
-      border: 2px dashed var(--brass-gold);
-      background: radial-gradient(circle, rgba(244, 169, 0, 0.24) 0%, transparent 70%);
-      animation: spinSlow 28s linear infinite;
-      pointer-events: none;
-    }
-
-    @keyframes spinSlow {
-      from { transform: translateX(-50%) rotate(0deg); }
-      to { transform: translateX(-50%) rotate(360deg); }
-    }
-
-    .gopuram-arch {
+    /* ==================== LAYOUT & GLASS CARDS ==================== */
+    .page-wrapper {
       position: relative;
       z-index: 2;
-      border-radius: 160px 160px 24px 24px;
-      padding: 8px;
-      background: linear-gradient(145deg, var(--pasupu-bright), var(--brass-gold), var(--kumkum));
-      box-shadow: 0 18px 38px rgba(110, 8, 14, 0.28);
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 44px 18px 110px;
     }
 
-    .gopuram-arch img {
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .celestial-card {
+      background: var(--glass-card);
+      border: 1px solid var(--glass-border);
+      border-radius: 28px;
+      padding: 36px 24px;
+      margin-bottom: 26px;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      text-align: center;
+    }
+
+    /* ==================== HERO & PORTRAIT ==================== */
+    .eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--champagne);
+      margin-bottom: 12px;
+    }
+
+    .hero-couple {
+      font-size: clamp(2rem, 6.2vw, 3.3rem);
+      font-weight: 600;
+      color: var(--starlight);
+      line-height: 1.18;
+    }
+
+    .hero-couple .weds {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: 0.55em;
+      color: var(--champagne);
+      letter-spacing: 0.14em;
+      margin: 4px 0;
+    }
+
+    .portrait-constellation {
+      position: relative;
+      width: min(76vw, 290px);
+      margin: 28px auto;
+    }
+
+    .orbit-ring {
+      position: absolute;
+      inset: -14px;
+      border-radius: 50% 50% 28px 28px;
+      border: 1px solid rgba(232, 203, 145, 0.35);
+      box-shadow: 0 0 35px rgba(232, 203, 145, 0.14);
+      pointer-events: none;
+    }
+
+    .portrait-frame {
+      position: relative;
+      border-radius: 150px 150px 22px 22px;
+      padding: 6px;
+      background: linear-gradient(160deg, rgba(232, 203, 145, 0.8), rgba(232, 203, 145, 0.12));
+    }
+
+    .portrait-frame img {
       display: block;
       width: 100%;
       aspect-ratio: 3 / 4;
       object-fit: cover;
       object-position: center top;
-      border-radius: 152px 152px 18px 18px;
-      border: 3px solid #FFF9ED;
+      border-radius: 144px 144px 18px 18px;
     }
 
-    .couple-title-en {
-      font-size: clamp(1.55rem, 4.8vw, 2.45rem);
-      color: var(--kumkum);
-      letter-spacing: 0.5px;
-      margin-top: 8px;
-    }
-
-    .ampersand-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 42px;
-      height: 42px;
-      margin: 4px 8px;
-      border-radius: 50%;
-      background: var(--kumkum);
-      color: var(--pasupu-bright);
-      border: 2px solid var(--brass-gold);
+    .poetic-line {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.4rem;
-      vertical-align: middle;
+      font-style: italic;
+      font-size: 1.28rem;
+      color: var(--champagne-light);
+      max-width: 520px;
+      margin: 0 auto;
+      line-height: 1.55;
+      opacity: 0.92;
     }
 
-    /* ==================== 3D INTERACTIVE KALASHAM STAGE ==================== */
-    .stage-3d-card {
-      background: radial-gradient(circle at top, #0E5C56 0%, #052623 100%);
-      border: 3px solid var(--brass-gold);
-      border-radius: var(--radius-lg);
-      padding: 20px 16px 24px;
-      color: #FFF9ED;
-      text-align: center;
-      margin-bottom: 24px;
-      box-shadow: var(--shadow-royal);
-      position: relative;
-      overflow: hidden;
-    }
-
-    #kalasham-canvas {
+    /* ==================== INTERACTIVE 3D CONSTELLATION STAGE ==================== */
+    #constellation-stage {
       width: 100%;
       height: 290px;
       display: block;
       cursor: grab;
       touch-action: pan-y;
+      margin: 8px 0 14px;
     }
 
-    #kalasham-canvas:active {
+    #constellation-stage:active {
       cursor: grabbing;
     }
 
-    .bless-btn {
-      margin-top: 10px;
-      padding: 13px 24px;
+    .star-wish-btn {
+      padding: 12px 26px;
       border-radius: 999px;
-      border: 2px solid var(--pasupu-bright);
-      background: linear-gradient(135deg, var(--pasupu) 0%, #D98200 100%);
-      color: #2D160B;
-      font-weight: 800;
-      font-size: 0.95rem;
+      background: rgba(232, 203, 145, 0.14);
+      border: 1px solid rgba(232, 203, 145, 0.5);
+      color: var(--champagne-light);
+      font-size: 0.82rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
       cursor: pointer;
-      box-shadow: 0 8px 22px rgba(244, 169, 0, 0.35);
-      transition: transform 0.2s ease;
+      transition: all 0.25s ease;
     }
 
-    .bless-btn:hover {
-      transform: translateY(-2px);
+    .star-wish-btn:hover {
+      background: var(--champagne);
+      color: #050814;
     }
 
-    /* ==================== COUNTDOWN TIMER ==================== */
-    .countdown-grid {
+    /* ==================== COUNTDOWN ==================== */
+    .countdown-row {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      max-width: 540px;
-      margin: 18px auto 6px;
+      gap: 12px;
+      max-width: 480px;
+      margin: 24px auto 0;
     }
 
-    .cd-box {
-      background: rgba(255, 249, 237, 0.12);
-      border: 1.5px solid rgba(247, 223, 148, 0.45);
-      border-radius: 14px;
-      padding: 10px 6px;
+    .cd-cell {
+      padding: 12px 6px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(232, 203, 145, 0.18);
     }
 
-    .cd-num {
-      font-size: 1.55rem;
-      font-weight: 800;
-      color: var(--pasupu-bright);
+    .cd-val {
+      font-family: 'Cinzel', serif;
+      font-size: 1.5rem;
+      color: var(--champagne);
       display: block;
     }
 
-    .cd-lbl {
-      font-size: 0.72rem;
+    .cd-unit {
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      letter-spacing: 1px;
-      opacity: 0.9;
-    }
-
-    /* ==================== SECTION CARDS & FAMILY LINEAGE ==================== */
-    .section-card {
-      background: rgba(255, 252, 244, 0.96);
-      border: 2px solid var(--brass-gold);
-      border-radius: var(--radius-lg);
-      padding: 24px 20px;
-      margin-bottom: 22px;
-      box-shadow: 0 10px 28px rgba(45, 22, 11, 0.1);
-    }
-
-    .section-heading {
-      text-align: center;
-      margin-bottom: 18px;
-    }
-
-    .section-heading .sub-tag {
-      color: var(--kondapalli-teal);
-      font-weight: 700;
-      font-size: 0.82rem;
-      letter-spacing: 1.4px;
-      text-transform: uppercase;
-    }
-
-    .section-heading h2 {
-      color: var(--kumkum);
-      font-size: 1.45rem;
+      color: var(--slate-muted);
       margin-top: 2px;
+      display: block;
     }
 
-    .lineage-grid {
+    /* ==================== FAMILIES (CLEAN & CONCISE) ==================== */
+    .families-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 16px;
+      gap: 20px;
+      margin-top: 18px;
     }
 
-    .family-box {
-      background: linear-gradient(180deg, #FFF7E6 0%, #FBE9C6 100%);
-      border: 1.5px solid rgba(168, 19, 27, 0.28);
-      border-radius: 16px;
-      padding: 18px 16px;
-      text-align: center;
+    .person-block {
+      padding: 20px 16px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(232, 203, 145, 0.16);
     }
 
-    .role-pill {
-      display: inline-block;
-      padding: 4px 12px;
-      border-radius: 999px;
-      background: var(--kumkum);
-      color: #FFF9ED;
-      font-size: 0.74rem;
-      font-weight: 700;
-      letter-spacing: 1px;
-      margin-bottom: 8px;
-    }
-
-    .family-box h3 {
-      color: var(--kumkum-deep);
-      font-size: 1.25rem;
+    .person-tag {
+      font-size: 0.68rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--champagne);
+      display: block;
       margin-bottom: 6px;
     }
 
-    .family-box p {
-      font-size: 0.9rem;
-      color: var(--ink-muted);
-      line-height: 1.55;
+    .person-name {
+      font-family: 'Cinzel', serif;
+      font-size: 1.25rem;
+      color: var(--starlight);
+      margin-bottom: 8px;
     }
 
-    /* ==================== EVENTS TIMELINE ==================== */
+    .person-parents {
+      font-size: 0.88rem;
+      color: var(--slate-muted);
+      line-height: 1.6;
+    }
+
+    .person-parents strong {
+      color: var(--champagne-light);
+      font-weight: 500;
+    }
+
+    /* ==================== EVENTS GRID ==================== */
     .events-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 18px;
+      gap: 20px;
+      margin-top: 18px;
+      text-align: left;
     }
 
-    .event-card {
-      background: linear-gradient(160deg, #FFFDF8 0%, #F9E7C4 100%);
-      border: 2px solid var(--brass-gold);
-      border-radius: 18px;
-      padding: 20px 18px;
-      position: relative;
+    .event-box {
+      padding: 24px 20px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(232, 203, 145, 0.2);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
 
-    .event-badge {
-      display: inline-block;
-      background: var(--kondapalli-teal);
-      color: var(--pasupu-bright);
-      padding: 5px 12px;
-      border-radius: 8px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      letter-spacing: 0.8px;
-      margin-bottom: 10px;
-      width: fit-content;
-    }
-
-    .event-card h3 {
-      color: var(--kumkum);
-      font-size: 1.25rem;
-      margin-bottom: 6px;
-    }
-
-    .event-meta {
-      list-style: none;
-      margin: 10px 0 16px;
-      font-size: 0.92rem;
-      color: var(--ink-brown);
-    }
-
-    .event-meta li {
-      margin-bottom: 7px;
-      display: flex;
-      gap: 8px;
-      align-items: flex-start;
-    }
-
-    .btn-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .action-link {
-      flex: 1;
-      min-width: 120px;
-      text-align: center;
-      text-decoration: none;
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-      border: 1.5px solid var(--kumkum);
-      background: var(--kumkum);
-      color: #FFF9ED;
-      transition: opacity 0.2s ease;
-    }
-
-    .action-link.secondary {
-      background: transparent;
-      color: var(--kumkum);
-    }
-
-    /* ==================== ANDHRA WEDDING RITUALS ==================== */
-    .rituals-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
-      gap: 12px;
-    }
-
-    .ritual-item {
-      background: #FFF8EA;
-      border: 1.5px solid rgba(212, 155, 39, 0.55);
-      border-radius: 14px;
-      padding: 14px;
-      text-align: center;
-    }
-
-    .ritual-icon {
-      font-size: 1.65rem;
-      margin-bottom: 6px;
+    .event-kicker {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--champagne);
+      margin-bottom: 8px;
       display: block;
     }
 
-    .ritual-item h4 {
-      color: var(--kumkum);
-      font-size: 0.98rem;
-      margin-bottom: 4px;
+    .event-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.2rem;
+      color: var(--starlight);
+      margin-bottom: 12px;
     }
 
-    .ritual-item p {
-      font-size: 0.82rem;
-      color: var(--ink-muted);
-      line-height: 1.45;
+    .event-detail {
+      font-size: 0.88rem;
+      color: var(--slate-muted);
+      line-height: 1.65;
+      margin-bottom: 18px;
     }
 
-    /* ==================== HOSTS, CONTACTS & COMPLIMENTS ==================== */
-    .hosts-banner {
-      background: linear-gradient(135deg, var(--kumkum-deep) 0%, var(--kumkum) 100%);
-      color: #FFF9ED;
-      border: 2.5px solid var(--brass-gold);
-      border-radius: var(--radius-lg);
-      padding: 24px 18px;
+    .event-detail strong {
+      color: var(--starlight);
+      font-weight: 500;
+    }
+
+    .event-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-outline {
+      flex: 1;
       text-align: center;
+      text-decoration: none;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      border: 1px solid rgba(232, 203, 145, 0.38);
+      color: var(--champagne-light);
+      background: rgba(232, 203, 145, 0.08);
+      cursor: pointer;
+      transition: all 0.25s ease;
     }
 
-    .contact-chips {
+    .btn-outline:hover {
+      background: var(--champagne);
+      color: #050814;
+    }
+
+    /* ==================== MINIMAL FOOTER ==================== */
+    .footer-card {
+      text-align: center;
+      padding: 32px 20px;
+    }
+
+    .rsvp-links {
       display: flex;
       justify-content: center;
-      gap: 10px;
+      gap: 12px;
       flex-wrap: wrap;
-      margin: 14px 0;
+      margin-top: 16px;
     }
 
-    .phone-chip {
+    .rsvp-chip {
       text-decoration: none;
-      background: var(--pasupu-bright);
-      color: var(--ink-brown);
-      font-weight: 800;
-      padding: 9px 16px;
+      padding: 10px 20px;
       border-radius: 999px;
-      font-size: 0.88rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+      border: 1px solid rgba(232, 203, 145, 0.35);
+      color: var(--champagne-light);
+      font-size: 0.84rem;
+      letter-spacing: 0.06em;
+      background: rgba(255, 255, 255, 0.03);
+      transition: all 0.25s ease;
     }
 
-    .compliments-list {
-      margin-top: 14px;
-      padding-top: 14px;
-      border-top: 1px dashed rgba(255, 210, 76, 0.45);
-      font-size: 0.88rem;
-      color: #FBE9C6;
-      line-height: 1.65;
+    .rsvp-chip:hover {
+      border-color: var(--champagne);
+      background: rgba(232, 203, 145, 0.14);
     }
 
-    /* ==================== TALAMBRALU CONFETTI CANVAS ==================== */
-    #talambralu-overlay {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 90;
-    }
-
-    /* ==================== TOAST MESSAGE ==================== */
+    /* ==================== TOAST ==================== */
     #toast {
       position: fixed;
-      top: 52px;
+      top: 22px;
       left: 50%;
-      transform: translateX(-50%) translateY(-20px);
-      background: var(--kondapalli-dark);
-      color: var(--pasupu-bright);
-      border: 1.5px solid var(--brass-gold);
-      padding: 10px 18px;
+      transform: translateX(-50%) translateY(-16px);
+      background: rgba(12, 19, 44, 0.92);
+      color: var(--champagne-light);
+      border: 1px solid var(--champagne);
+      padding: 10px 20px;
       border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 700;
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
       opacity: 0;
       pointer-events: none;
       transition: all 0.3s ease;
       z-index: 120;
-      text-align: center;
-      max-width: 90vw;
+      backdrop-filter: blur(10px);
     }
 
     #toast.show {
@@ -703,513 +543,487 @@
     }
 
     @media (max-width: 680px) {
-      .lineage-grid,
+      .families-grid,
       .events-grid {
         grid-template-columns: 1fr;
       }
-      .countdown-grid {
-        gap: 6px;
+      .celestial-card {
+        padding: 28px 18px;
       }
-      .cd-num {
+      .cd-val {
         font-size: 1.25rem;
-      }
-      .floating-bar {
-        bottom: 12px;
-        right: 12px;
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- ==================== 1. 3D INVITATION OPENING GATE ==================== -->
-  <div id="opening-gate" role="dialog" aria-modal="true" aria-label="Bodasingi Wedding Invitation">
-    <div class="silk-door left"></div>
-    <div class="silk-door right"></div>
-
-    <div class="gate-medallion">
-      <div class="gate-mantra">
-        SRIRASTHU • SUBHAMASTHU • AVIGHNAMASTHU
-      </div>
-
-      <div class="gate-emblem" aria-hidden="true">🪔</div>
-
-      <h1 class="royal-serif" style="color: var(--kumkum); font-size: 1.35rem; line-height: 1.35;">
-        Bodasingi's Wedding Invitation
-      </h1>
-
-      <p style="margin-top: 12px; font-weight: 700; color: var(--ink-brown); font-size: 1.05rem;">
-        Mohana Sai <span style="color: var(--kumkum);">&amp;</span> Lakshmi Chaitanya
-      </p>
-      <p style="font-size: 0.85rem; color: var(--kondapalli-teal); font-weight: 600; margin-top: 4px;">
-        Friday, 18th December 2026 • Vizianagaram
-      </p>
-
-      <button type="button" class="open-btn" id="enter-invite-btn" onclick="openInvitationGate()">
-        ✨ Open Wedding Invitation
-      </button>
-      <p style="font-size: 0.74rem; color: var(--ink-muted); margin-top: 8px;">
-        Tap to unfold invitation &amp; play sacred Mangala Vadyam
-      </p>
-    </div>
-  </div>
-
-  <!-- ==================== TOP TORANAM STRIP ==================== -->
-  <header class="toranam-strip">
-    <span>SRIRASTHU</span>
-    <span>18 DEC 2026 • VIZIANAGARAM</span>
-    <span>SUBHAMASTHU</span>
-  </header>
-
-  <!-- Mango Leaf & Marigold Garland SVG -->
-  <div class="toranam-leaves" aria-hidden="true">
-    <svg viewBox="0 0 1200 44" width="100%" height="34" preserveAspectRatio="none">
-      <defs>
-        <pattern id="mangoGarland" x="0" y="0" width="120" height="44" patternUnits="userSpaceOnUse">
-          <path d="M0,0 Q60,12 120,0" fill="none" stroke="#D49B27" stroke-width="3"/>
-          <path d="M22,4 C14,22 18,36 26,42 C34,36 36,22 28,4 Z" fill="#1B6B3A" stroke="#0E4222" stroke-width="1"/>
-          <circle cx="60" cy="14" r="10" fill="#F4A900"/>
-          <circle cx="60" cy="14" r="5" fill="#A8131B"/>
-          <path d="M92,4 C84,22 88,36 96,42 C104,36 106,22 98,4 Z" fill="#1B6B3A" stroke="#0E4222" stroke-width="1"/>
-        </pattern>
-      </defs>
-      <rect width="1200" height="44" fill="url(#mangoGarland)"/>
-    </svg>
-  </div>
-
-  <!-- Talambralu Particle Shower Overlay -->
-  <canvas id="talambralu-overlay"></canvas>
+  <!-- ==================== FULLSCREEN 3D STARFIELD ==================== -->
+  <canvas id="cosmos-canvas" aria-hidden="true"></canvas>
   <div id="toast" role="status"></div>
 
-  <!-- Floating Music & Blessing Controls -->
-  <div class="floating-bar">
-    <button type="button" class="fab-btn teal" id="talambralu-fab" title="Shower Sacred Talambralu">
-      🌾 <span>Shower Blessings</span>
-    </button>
-    <button type="button" class="fab-btn" id="music-toggle-btn" title="Toggle Wedding Music">
-      🔊 <span id="music-label">Music On</span>
+  <!-- ==================== ELEGANT OPENING VEIL ==================== -->
+  <div id="opening-veil" role="dialog" aria-modal="true" aria-label="Mohan weds Chaitanya">
+    <div class="veil-orbit" aria-hidden="true">
+      <svg viewBox="0 0 120 120">
+        <circle cx="60" cy="60" r="54" fill="none" stroke="rgba(232,203,145,0.28)" stroke-width="1" stroke-dasharray="3 5"/>
+        <circle cx="60" cy="60" r="42" fill="none" stroke="rgba(232,203,145,0.45)" stroke-width="0.8"/>
+        <polygon points="60,12 63,57 108,60 63,63 60,108 57,63 12,60 57,57" fill="rgba(232,203,145,0.85)"/>
+      </svg>
+    </div>
+
+    <div class="veil-kicker">Written in the Stars</div>
+
+    <h1 class="veil-names serif-display">
+      Mohan <span>weds</span> Chaitanya
+    </h1>
+
+    <div class="veil-date">18 . 12 . 2026 &nbsp;•&nbsp; Vizianagaram</div>
+
+    <button type="button" class="open-invite-btn" id="open-veil-btn" onclick="unfoldInvitation()">
+      Open Invitation
     </button>
   </div>
 
-  <!-- Background Audio Element (Place wedding-song.mp3 in same GitHub folder, or auto-plays Carnatic Nadaswaram synth) -->
+  <!-- ==================== FLOATING CONTROLS ==================== -->
+  <div class="floating-controls">
+    <button type="button" class="glass-pill-btn" id="shooting-star-btn" title="Send a Shooting Star">
+      ✦ Make a Wish
+    </button>
+    <button type="button" class="glass-pill-btn" id="music-btn" title="Toggle Music">
+      ♪ <span id="music-status">Sound On</span>
+    </button>
+  </div>
+
+  <!-- Custom Wedding Song (Place wedding-song.mp3 in same GitHub repo folder, or plays celestial ambient harp) -->
   <audio id="bg-audio" loop preload="none">
     <source src="wedding-song.mp3" type="audio/mpeg">
   </audio>
 
-  <!-- ==================== MAIN INVITATION CONTENT ==================== -->
-  <main class="container">
+  <!-- ==================== MAIN INVITATION ==================== -->
+  <main class="page-wrapper">
 
-    <!-- HERO SECTION -->
-    <section class="hero-card">
-      <div class="auspicious-header">
-        <span>SRIRASTHU</span> • <span>AVIGHNAMASTHU</span> • <span>SUBHAMASTHU</span>
-      </div>
+    <!-- 1. HERO SECTION -->
+    <section class="celestial-card reveal">
+      <div class="eyebrow">Together With Their Families</div>
 
-      <div class="sloka-box elegant-serif">
-        “May Goddess Sita, beloved consort of Lord Sri Rama and daughter of King Janaka, bestow eternal grace, prosperity, and auspicious blessings upon the Bride and Groom.”
-      </div>
+      <h2 class="hero-couple serif-display">
+        Mohan Sai
+        <span class="weds">weds</span>
+        Lakshmi Chaitanya
+      </h2>
 
-      <p style="font-size: 0.94rem; color: var(--ink-muted); max-width: 640px; margin: 0 auto 8px; line-height: 1.6;">
-        With the heavenly blessings of <strong>Sri. Bodasingi Appa Rao (Late) &amp; Smt. Appayyamma</strong>,<br>
-        <strong>Sri. Bodasingi Krishna &amp; Smt. Satyavathi</strong><br>
-        solicit your gracious presence with family and friends on the auspicious occasion of the marriage of our elder son
-      </p>
-
-      <!-- Couple Portrait in Temple Gopuram Arch -->
-      <div class="gopuram-frame-wrap">
-        <div class="mandala-halo"></div>
-        <div class="gopuram-arch">
+      <div class="portrait-constellation">
+        <div class="orbit-ring"></div>
+        <div class="portrait-frame">
           <img
-            id="couple-photo"
             src="WhatsApp Image 2026-12-11 at 11.01.08 AM.jpg"
             onerror="this.onerror=null; this.src='couple.jpg';"
-            alt="Mohana Sai and Lakshmi Chaitanya"
+            alt="Mohan Sai and Lakshmi Chaitanya"
           />
         </div>
       </div>
 
-      <h1 class="couple-title-en royal-serif">
-        Mohana Sai
-        <span class="ampersand-badge">&amp;</span>
-        Lakshmi Chaitanya
-      </h1>
-
-      <p style="margin-top: 12px; color: var(--kumkum-deep); font-weight: 600; font-size: 0.94rem; max-width: 600px; margin-left: auto; margin-right: auto;">
-        “Beneath the pearl-adorned wedding canopy, amidst Vedic hymns and sacred lamps, your heartfelt blessings are the greatest protection and grace for our children.”
+      <p class="poetic-line">
+        “Two souls, one constellation — we joyfully invite you to celebrate the beginning of our forever.”
       </p>
     </section>
 
-    <!-- 3D SACRED KALASHAM & COUNTDOWN STAGE -->
-    <section class="stage-3d-card">
-      <div class="royal-serif" style="color: var(--pasupu-bright); font-weight: 700; font-size: 1.1rem;">
-        Interactive 3D Sacred Purna Kalasham &amp; Talambralu
-      </div>
-      <p style="font-size: 0.82rem; opacity: 0.88; margin-top: 4px;">
-        Drag or swipe to rotate the 3D brass Kalasham &amp; floating sacred rice pearls
+    <!-- 2. INTERACTIVE 3D CELESTIAL RINGS & COUNTDOWN -->
+    <section class="celestial-card reveal">
+      <div class="eyebrow">Celestial Alignment</div>
+      <h3 class="serif-display" style="font-size: 1.35rem; font-weight: 500;">
+        Orbital Rings &amp; Constellation
+      </h3>
+      <p style="font-size: 0.82rem; color: var(--slate-muted); margin-top: 6px;">
+        Drag or swipe to orbit the 3D celestial rings
       </p>
 
-      <canvas id="kalasham-canvas" aria-label="Interactive 3D Golden Kalasham"></canvas>
+      <canvas id="constellation-stage" aria-label="Interactive 3D Celestial Rings"></canvas>
 
-      <button type="button" class="bless-btn" id="shower-blessings-btn">
-        🌾 Shower Sacred Talambralu &amp; Blessings
+      <button type="button" class="star-wish-btn" id="stage-wish-btn">
+        ✦ Send Shooting Star Blessing
       </button>
 
-      <!-- Live Muhurtham Countdown -->
-      <div style="margin-top: 20px; font-size: 0.8rem; letter-spacing: 1.2px; color: var(--brass-light); font-weight: 700;">
-        COUNTDOWN TO SUMUHURTHAM (18 DEC 2026)
-      </div>
-      <div class="countdown-grid" id="countdown">
-        <div class="cd-box"><span class="cd-num" id="cd-days">00</span><span class="cd-lbl">Days</span></div>
-        <div class="cd-box"><span class="cd-num" id="cd-hours">00</span><span class="cd-lbl">Hours</span></div>
-        <div class="cd-box"><span class="cd-num" id="cd-mins">00</span><span class="cd-lbl">Mins</span></div>
-        <div class="cd-box"><span class="cd-num" id="cd-secs">00</span><span class="cd-lbl">Secs</span></div>
+      <div class="countdown-row" id="countdown">
+        <div class="cd-cell"><span class="cd-val" id="cd-days">00</span><span class="cd-unit">Days</span></div>
+        <div class="cd-cell"><span class="cd-val" id="cd-hours">00</span><span class="cd-unit">Hours</span></div>
+        <div class="cd-cell"><span class="cd-val" id="cd-mins">00</span><span class="cd-unit">Mins</span></div>
+        <div class="cd-cell"><span class="cd-val" id="cd-secs">00</span><span class="cd-unit">Secs</span></div>
       </div>
     </section>
 
-    <!-- BRIDE & GROOM FAMILY LINEAGE -->
-    <section class="section-card">
-      <div class="section-heading">
-        <div class="sub-tag">Auspicious Union</div>
-        <h2 class="royal-serif">The Bride &amp; The Groom</h2>
-      </div>
+    <!-- 3. THE COUPLE & FAMILIES -->
+    <section class="celestial-card reveal">
+      <div class="eyebrow">The Union</div>
+      <h3 class="serif-display" style="font-size: 1.35rem; font-weight: 500;">
+        Mohan &amp; Chaitanya
+      </h3>
 
-      <div class="lineage-grid">
-        <div class="family-box">
-          <span class="role-pill">THE GROOM</span>
-          <h3>Mohana Sai</h3>
-          <p>
-            Elder Son of<br>
-            <strong>Sri. Bodasingi Krishna &amp; Smt. Satyavathi</strong><br>
-            Grandson of <em>Sri. Bodasingi Appa Rao (Late) &amp; Smt. Appayyamma</em><br>
-            B.C. Colony, Cheluru Village, Vizianagaram Mandal &amp; Dist.
+      <div class="families-grid">
+        <div class="person-block">
+          <span class="person-tag">The Groom</span>
+          <div class="person-name">Mohan Sai</div>
+          <p class="person-parents">
+            Son of <strong>Sri. Bodasingi Krishna &amp; Smt. Satyavathi</strong><br>
+            Grandson of Sri. Bodasingi Appa Rao (Late) &amp; Smt. Appayyamma<br>
+            Cheluru, Vizianagaram
           </p>
         </div>
 
-        <div class="family-box">
-          <span class="role-pill" style="background: var(--kondapalli-teal);">THE BRIDE</span>
-          <h3>Lakshmi Chaitanya</h3>
-          <p>
-            Only Daughter of<br>
-            <strong>Sri. Majji Ramu &amp; Smt. Gowri</strong><br>
-            M. Venkatapuram Village,<br>
-            Gajapathinagaram Mandalam, Vizianagaram Dist.
+        <div class="person-block">
+          <span class="person-tag">The Bride</span>
+          <div class="person-name">Lakshmi Chaitanya</div>
+          <p class="person-parents">
+            Daughter of <strong>Sri. Majji Ramu &amp; Smt. Gowri</strong><br>
+            M. Venkatapuram, Gajapathinagaram<br>
+            Vizianagaram
           </p>
         </div>
       </div>
     </section>
 
-    <!-- AUSPICIOUS EVENTS SCHEDULE -->
-    <section class="section-card">
-      <div class="section-heading">
-        <div class="sub-tag">Wedding Itinerary</div>
-        <h2 class="royal-serif">Auspicious Celebrations</h2>
-      </div>
+    <!-- 4. CELEBRATIONS -->
+    <section class="celestial-card reveal">
+      <div class="eyebrow">When &amp; Where</div>
+      <h3 class="serif-display" style="font-size: 1.35rem; font-weight: 500;">
+        Wedding Celebrations
+      </h3>
 
       <div class="events-grid">
-        <!-- Event 1: Vindu Lunch -->
-        <article class="event-card">
+        <article class="event-box">
           <div>
-            <span class="event-badge">WEDDING FEAST (LUNCH)</span>
-            <h3>Wednesday, 16th December 2026</h3>
-            <ul class="event-meta">
-              <li><span>🕛</span><span><strong>Time:</strong> Afternoon 12:00 PM onwards</span></li>
-              <li><span>🏡</span><span><strong>Venue:</strong> Our Residence, B.C. Colony, Cheluru Village, Vizianagaram Mandal &amp; Dist.</span></li>
-              <li><span>🍃</span><span><strong>Hospitality:</strong> Traditional Andhra Banana Leaf Wedding Feast</span></li>
-            </ul>
+            <span class="event-kicker">01 • Wedding Feast</span>
+            <h4 class="event-title">Wednesday, 16 Dec 2026</h4>
+            <p class="event-detail">
+              <strong>Time:</strong> 12:00 PM onwards<br>
+              <strong>Venue:</strong> Residence, B.C. Colony, Cheluru Village, Vizianagaram
+            </p>
           </div>
-          <div class="btn-row">
-            <a class="action-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Cheluru+Village+Vizianagaram">
-              📍 Cheluru Map
+          <div class="event-actions">
+            <a class="btn-outline" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Cheluru+Village+Vizianagaram">
+              Map
             </a>
-            <button type="button" class="action-link secondary" onclick="downloadICS('vindu')">
-              📅 Save Date
+            <button type="button" class="btn-outline" onclick="downloadICS('lunch')">
+              Save Date
             </button>
           </div>
         </article>
 
-        <!-- Event 2: Sumuhurtham -->
-        <article class="event-card">
+        <article class="event-box">
           <div>
-            <span class="event-badge" style="background: var(--kumkum);">SUMUHURTHAM</span>
-            <h3>Friday, 18th December 2026</h3>
-            <ul class="event-meta">
-              <li><span>✨</span><span><strong>Muhurtham:</strong> Night at 4:35 hrs (Early hours of Saturday, Dec 19)</span></li>
-              <li><span>🪐</span><span><strong>Auspicious Lagnam:</strong> Sri Parabhava Nama Samvatsara, Margashira Shuddha Dashami, Revathi Nakshatrayuktha Vruchika Lagnam</span></li>
-              <li><span>🏛️</span><span><strong>Venue:</strong> "Usha Convention", Pattabi Complex, Gajapathinagaram Mandalam, Vizianagaram Dist.</span></li>
-            </ul>
+            <span class="event-kicker">02 • Sumuhurtham</span>
+            <h4 class="event-title">Friday, 18 Dec 2026</h4>
+            <p class="event-detail">
+              <strong>Muhurtham:</strong> Night at 4:35 hrs (Early hours of Dec 19) • Revathi Nakshatra, Vruchika Lagnam<br>
+              <strong>Venue:</strong> Usha Convention, Pattabi Complex, Gajapathinagaram, Vizianagaram
+            </p>
           </div>
-          <div class="btn-row">
-            <a class="action-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Usha+Convention+Gajapathinagaram+Vizianagaram">
-              📍 Usha Convention
+          <div class="event-actions">
+            <a class="btn-outline" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Usha+Convention+Gajapathinagaram+Vizianagaram">
+              Map
             </a>
-            <button type="button" class="action-link secondary" onclick="downloadICS('muhurtham')">
-              📅 Save Muhurtham
+            <button type="button" class="btn-outline" onclick="downloadICS('wedding')">
+              Save Date
             </button>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- TRADITIONAL ANDHRA WEDDING ELEMENTS -->
-    <section class="section-card">
-      <div class="section-heading">
-        <div class="sub-tag">Andhra Heritage</div>
-        <h2 class="royal-serif">Sacred Wedding Rituals</h2>
-      </div>
-
-      <div class="rituals-grid">
-        <div class="ritual-item">
-          <span class="ritual-icon">🌿</span>
-          <h4>Jeelakarra Bellam</h4>
-          <p>Cumin and jaggery placed atop each other's heads at the exact Muhurtham, symbolizing an inseparable bond.</p>
-        </div>
-
-        <div class="ritual-item">
-          <span class="ritual-icon">📿</span>
-          <h4>Mangalya Dharana</h4>
-          <p>Tying the sacred three knots of the golden Mangalasutram amidst Vedic chants and Nadaswaram.</p>
-        </div>
-
-        <div class="ritual-item">
-          <span class="ritual-icon">🌾</span>
-          <h4>Mutyala Talambralu</h4>
-          <p>Joyful showering of saffron-turmeric rice pearls over each other for lifelong prosperity and harmony.</p>
-        </div>
-
-        <div class="ritual-item">
-          <span class="ritual-icon">🍌</span>
-          <h4>Andhra Vindu Feast</h4>
-          <p>Authentic Vizianagaram hospitality served on fresh banana leaves with traditional sweets and delicacies.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- HOSTS & NEAR AND DEAR -->
-    <footer class="hosts-banner">
-      <div style="color: var(--pasupu-bright); font-size: 0.85rem; font-weight: 700; letter-spacing: 1.2px;">
-        SOLICIT YOUR GRACIOUS PRESENCE
-      </div>
-      <h2 class="royal-serif" style="font-size: 1.45rem; margin-top: 6px; color: #FFF9ED;">
-        Sri. Bodasingi Krishna &amp; Smt. Satyavathi
-      </h2>
-      <p style="font-size: 0.9rem; opacity: 0.94; margin-top: 6px;">
-        B.C. Colony, Cheluru Village, Vizianagaram Mandal &amp; District
+    <!-- 5. ELEGANT HOST & RSVP FOOTER -->
+    <footer class="celestial-card footer-card reveal">
+      <div class="eyebrow">Hosted By</div>
+      <h3 class="serif-display" style="font-size: 1.25rem; font-weight: 500;">
+        Sri. Bodasingi Krishna &amp; Smt. Satyavathi 
+      </h3>
+      <h3 class="serif-display" style="font-size: 1.25rem; font-weight: 500;">
+        Sri. Majji Ramu &amp; Smt. Gowri
+      </h3>
+      <p style="font-size: 0.85rem; color: var(--slate-muted); margin-top: 6px;">
+        B.C. Colony, Cheluru Village, Vizianagaram
       </p>
 
-      <div class="contact-chips">
-        <a class="phone-chip" href="tel:+918374542833">📞 83745 42833</a>
-        <a class="phone-chip" href="tel:+918374842057">📞 83748 42057</a>
-      </div>
-
-      <div class="compliments-list">
-        <strong>With Best Compliments From Near &amp; Dear:</strong><br>
-        Bodasingi Ramana (Dealer), Appalanaidu, Kunuku Srinivas, Macha Dhanunjay (M.P.T.C.), Macha Tatarao (Army), and Relatives &amp; Friends
+      <div class="rsvp-links">
+        <a class="rsvp-chip" href="tel:+918374542833">📞 83745 42833</a>
+        <a class="rsvp-chip" href="tel:+918374842057">📞 83748 42057</a>
       </div>
     </footer>
 
   </main>
 
-  <!-- ==================== JAVASCRIPT: 3D KALASHAM, AUDIO & TALAMBRALU ==================== -->
+  <!-- ==================== JAVASCRIPT: 3D COSMOS, RINGS & AUDIO ==================== -->
   <script>
-    // ---------- TOAST HELPER ----------
+    // ---------- TOAST ----------
     function showToast(msg) {
       const t = document.getElementById('toast');
       if (!t) return;
       t.textContent = msg;
       t.classList.add('show');
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => t.classList.remove('show'), 3200);
+      window._toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
     }
 
-    // ---------- WEB AUDIO CARNATIC MANGALA VADYAM SYNTH (FALLBACK IF NO MP3) ----------
+    // ---------- AMBIENT CELESTIAL HARP SYNTH (FALLBACK IF NO MP3) ----------
     let audioCtx = null;
-    let synthInterval = null;
-    let isPlaying = false;
+    let ambientTimer = null;
+    let isMusicPlaying = false;
     const bgAudio = document.getElementById('bg-audio');
-    const musicLabel = document.getElementById('music-label');
+    const musicStatus = document.getElementById('music-status');
 
-    function playBellChime() {
+    function playStarChime() {
       try {
         const ctx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
         audioCtx = ctx;
         if (ctx.state === 'suspended') ctx.resume();
         const now = ctx.currentTime;
-        [1046.5, 1318.5, 1568.0].forEach((freq, i) => {
+        [1318.5, 1567.98, 1975.53].forEach((freq, idx) => {
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
           osc.type = 'sine';
-          osc.frequency.setValueAtTime(freq, now + i * 0.08);
-          gain.gain.setValueAtTime(0.08, now + i * 0.08);
-          gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.08 + 1.2);
+          osc.frequency.setValueAtTime(freq, now + idx * 0.09);
+          gain.gain.setValueAtTime(0.055, now + idx * 0.09);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.09 + 1.4);
           osc.connect(gain);
           gain.connect(ctx.destination);
-          osc.start(now + i * 0.08);
-          osc.stop(now + i * 0.08 + 1.25);
+          osc.start(now + idx * 0.09);
+          osc.stop(now + idx * 0.09 + 1.45);
         });
       } catch (e) {}
     }
 
-    function startCarnaticSynth() {
-      if (synthInterval) return;
+    function startAmbientSynth() {
+      if (ambientTimer) return;
       try {
         const ctx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
         audioCtx = ctx;
         if (ctx.state === 'suspended') ctx.resume();
 
-        // Mohanam Ragam auspicious wedding notes in Hz
-        const ragaNotes = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 440.00, 392.00, 329.63, 293.66];
+        // Dreamy Major-9th Pentatonic Celestial Notes
+        const notes = [261.63, 329.63, 392.00, 493.88, 587.33, 493.88, 392.00, 329.63];
         let step = 0;
 
-        const playNote = () => {
-          if (!isPlaying) return;
+        const triggerNote = () => {
+          if (!isMusicPlaying) return;
           const now = ctx.currentTime;
-          const freq = ragaNotes[step % ragaNotes.length];
+          const freq = notes[step % notes.length];
           step++;
 
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
-          osc.type = 'triangle';
+          osc.type = 'sine';
           osc.frequency.setValueAtTime(freq, now);
 
-          gain.gain.setValueAtTime(0.001, now);
-          gain.gain.linearRampToValueAtTime(0.055, now + 0.08);
-          gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.72);
+          gain.gain.setValueAtTime(0.0008, now);
+          gain.gain.linearRampToValueAtTime(0.045, now + 0.25);
+          gain.gain.exponentialRampToValueAtTime(0.0005, now + 1.9);
 
           osc.connect(gain);
           gain.connect(ctx.destination);
           osc.start(now);
-          osc.stop(now + 0.75);
+          osc.stop(now + 2.0);
         };
 
-        playNote();
-        synthInterval = setInterval(playNote, 680);
+        triggerNote();
+        ambientTimer = setInterval(triggerNote, 1150);
       } catch (e) {}
     }
 
-    function stopCarnaticSynth() {
-      if (synthInterval) {
-        clearInterval(synthInterval);
-        synthInterval = null;
+    function stopAmbientSynth() {
+      if (ambientTimer) {
+        clearInterval(ambientTimer);
+        ambientTimer = null;
       }
     }
 
-    async function startWeddingMusic() {
-      isPlaying = true;
-      if (musicLabel) musicLabel.textContent = 'Music On';
+    async function startMusic() {
+      isMusicPlaying = true;
+      if (musicStatus) musicStatus.textContent = 'Sound On';
       try {
         await bgAudio.play();
       } catch (err) {
-        startCarnaticSynth();
+        startAmbientSynth();
       }
     }
 
-    function toggleWeddingMusic() {
-      if (isPlaying) {
-        isPlaying = false;
+    function toggleMusic() {
+      if (isMusicPlaying) {
+        isMusicPlaying = false;
         if (bgAudio) bgAudio.pause();
-        stopCarnaticSynth();
-        if (musicLabel) musicLabel.textContent = 'Music Off';
-        showToast('🔇 Background music paused');
+        stopAmbientSynth();
+        if (musicStatus) musicStatus.textContent = 'Sound Off';
+        showToast('🔇 Audio paused');
       } else {
-        startWeddingMusic();
-        showToast('🎶 Mangala Vadyam playing');
+        startMusic();
+        showToast('♪ Celestial music playing');
       }
     }
 
-    document.getElementById('music-toggle-btn').addEventListener('click', toggleWeddingMusic);
+    document.getElementById('music-btn').addEventListener('click', toggleMusic);
 
-    // ---------- 3D INVITATION GATE OPENING ----------
-    window._gateOpened = false;
-    function openInvitationGate() {
-      if (window._gateOpened) return;
-      window._gateOpened = true;
-      const gate = document.getElementById('opening-gate');
-      if (gate) {
-        gate.classList.add('opening');
+    // ---------- ELEGANT OPENING VEIL ----------
+    window._veilOpened = false;
+    function unfoldInvitation() {
+      if (window._veilOpened) return;
+      window._veilOpened = true;
+      const veil = document.getElementById('opening-veil');
+      if (veil) {
+        veil.classList.add('dissolving');
         setTimeout(() => {
-          gate.classList.add('opened');
-        }, 1250);
+          veil.classList.add('hidden');
+        }, 1100);
       }
-      startWeddingMusic();
-      triggerTalambraluShower(95);
+      startMusic();
+      if (window.spawnShootingStar) {
+        window.spawnShootingStar();
+        setTimeout(window.spawnShootingStar, 350);
+      }
     }
 
-    document.getElementById('enter-invite-btn').addEventListener('click', openInvitationGate);
+    document.getElementById('open-veil-btn').addEventListener('click', unfoldInvitation);
 
-    // ---------- INTERACTIVE TALAMBRALU & MARIGOLD SHOWER ----------
-    const showerCanvas = document.getElementById('talambralu-overlay');
-    const sCtx = showerCanvas.getContext('2d');
-    let petals = [];
+    // ---------- SCROLL REVEAL ----------
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
 
-    function resizeShowerCanvas() {
-      showerCanvas.width = window.innerWidth;
-      showerCanvas.height = window.innerHeight;
-    }
-    window.addEventListener('resize', resizeShowerCanvas);
-    resizeShowerCanvas();
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-    function triggerTalambraluShower(count = 80) {
-      playBellChime();
-      const colors = ['#F4A900', '#FFD24C', '#A8131B', '#FFF5D6', '#FF7B00'];
-      for (let i = 0; i < count; i++) {
-        petals.push({
-          x: Math.random() * showerCanvas.width,
-          y: -20 - Math.random() * 140,
-          vx: (Math.random() - 0.5) * 3.2,
-          vy: 2.4 + Math.random() * 3.6,
-          size: 4 + Math.random() * 5,
-          rot: Math.random() * Math.PI * 2,
-          vrot: (Math.random() - 0.5) * 0.14,
-          color: colors[Math.floor(Math.random() * colors.length)],
-          isRice: Math.random() > 0.42
+    // ---------- 1. FULLSCREEN 3D STARFIELD & CONSTELLATION BACKGROUND ----------
+    (function initCosmosBackground() {
+      const canvas = document.getElementById('cosmos-canvas');
+      if (!canvas || typeof THREE === 'undefined') return;
+
+      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 1000);
+      camera.position.z = 50;
+
+      // 3D Starfield Particles
+      const starCount = 1100;
+      const positions = new Float32Array(starCount * 3);
+      for (let i = 0; i < starCount * 3; i += 3) {
+        positions[i] = (Math.random() - 0.5) * 180;
+        positions[i + 1] = (Math.random() - 0.5) * 180;
+        positions[i + 2] = (Math.random() - 0.5) * 140;
+      }
+      const starGeo = new THREE.BufferGeometry();
+      starGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+      const starMat = new THREE.PointsMaterial({
+        color: 0xfff3d6,
+        size: 0.42,
+        transparent: true,
+        opacity: 0.85
+      });
+      const stars = new THREE.Points(starGeo, starMat);
+      scene.add(stars);
+
+      // Heart-shaped Constellation Nodes & Connecting Lines
+      const constellationGroup = new THREE.Group();
+      scene.add(constellationGroup);
+
+      const heartPts = [];
+      for (let i = 0; i < 16; i++) {
+        const t = (i / 16) * Math.PI * 2;
+        const x = 16 * Math.pow(Math.sin(t), 3) * 0.85;
+        const y = (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * 0.85;
+        heartPts.push(new THREE.Vector3(x, y + 6, -12));
+      }
+      heartPts.push(heartPts[0].clone());
+
+      const lineGeo = new THREE.BufferGeometry().setFromPoints(heartPts);
+      const lineMat = new THREE.LineBasicMaterial({
+        color: 0xe8cb91,
+        transparent: true,
+        opacity: 0.24
+      });
+      const heartLine = new THREE.Line(lineGeo, lineMat);
+      constellationGroup.add(heartLine);
+
+      const nodeGeo = new THREE.SphereGeometry(0.26, 12, 12);
+      const nodeMat = new THREE.MeshBasicMaterial({ color: 0xfff3d6 });
+      heartPts.slice(0, -1).forEach(pt => {
+        const dot = new THREE.Mesh(nodeGeo, nodeMat);
+        dot.position.copy(pt);
+        constellationGroup.add(dot);
+      });
+
+      // Shooting Stars Pool
+      const shootingStars = [];
+      window.spawnShootingStar = function() {
+        playStarChime();
+        const geom = new THREE.CylinderGeometry(0.02, 0.16, 7.5, 8);
+        geom.rotateZ(Math.PI / 4);
+        const mat = new THREE.MeshBasicMaterial({
+          color: 0xfff3d6,
+          transparent: true,
+          opacity: 0.95
         });
+        const streak = new THREE.Mesh(geom, mat);
+        streak.position.set(
+          (Math.random() - 0.2) * 55,
+          25 + Math.random() * 20,
+          -10 + Math.random() * 15
+        );
+        scene.add(streak);
+        shootingStars.push({ mesh: streak, life: 1.0 });
+      };
+
+      function onResize() {
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
       }
-    }
+      window.addEventListener('resize', onResize);
+      onResize();
 
-    function animateShower() {
-      sCtx.clearRect(0, 0, showerCanvas.width, showerCanvas.height);
-      for (let i = petals.length - 1; i >= 0; i--) {
-        const p = petals[i];
-        p.x += p.vx + Math.sin(p.y * 0.025) * 0.6;
-        p.y += p.vy;
-        p.rot += p.vrot;
+      let scrollY = 0;
+      window.addEventListener('scroll', () => { scrollY = window.scrollY; }, { passive: true });
 
-        sCtx.save();
-        sCtx.translate(p.x, p.y);
-        sCtx.rotate(p.rot);
-        sCtx.fillStyle = p.color;
-        if (p.isRice) {
-          sCtx.beginPath();
-          sCtx.ellipse(0, 0, p.size * 1.1, p.size * 0.42, 0, 0, Math.PI * 2);
-          sCtx.fill();
-        } else {
-          sCtx.beginPath();
-          sCtx.arc(0, 0, p.size * 0.75, 0, Math.PI * 2);
-          sCtx.fill();
+      function animate() {
+        requestAnimationFrame(animate);
+        stars.rotation.y += 0.0005;
+        stars.rotation.x = scrollY * 0.00025;
+        constellationGroup.rotation.y = Math.sin(Date.now() * 0.0004) * 0.18;
+
+        for (let i = shootingStars.length - 1; i >= 0; i--) {
+          const s = shootingStars[i];
+          s.mesh.position.x -= 0.95;
+          s.mesh.position.y -= 0.95;
+          s.life -= 0.022;
+          s.mesh.material.opacity = Math.max(0, s.life);
+          if (s.life <= 0) {
+            scene.remove(s.mesh);
+            shootingStars.splice(i, 1);
+          }
         }
-        sCtx.restore();
-
-        if (p.y > showerCanvas.height + 30) {
-          petals.splice(i, 1);
-        }
+        renderer.render(scene, camera);
       }
-      requestAnimationFrame(animateShower);
-    }
-    animateShower();
+      animate();
+    })();
 
-    document.getElementById('shower-blessings-btn').addEventListener('click', () => {
-      triggerTalambraluShower(110);
-      showToast('🙏 Thank you for showering your sacred blessings!');
+    document.getElementById('shooting-star-btn').addEventListener('click', () => {
+      if (window.spawnShootingStar) window.spawnShootingStar();
+      showToast('✦ Wish sent to the stars for Mohan & Chaitanya');
     });
 
-    document.getElementById('talambralu-fab').addEventListener('click', () => {
-      triggerTalambraluShower(85);
-      showToast('🌾 Subhamasthu! Sacred Talambralu Shuttered!');
+    document.getElementById('stage-wish-btn').addEventListener('click', () => {
+      if (window.spawnShootingStar) {
+        window.spawnShootingStar();
+        setTimeout(window.spawnShootingStar, 260);
+      }
+      showToast('✦ Shooting star blessing sent!');
     });
 
-    // ---------- THREE.JS 3D GOLDEN PURNA KALASHAM & TALAMBRALU ----------
-    (function init3DKalasham() {
-      const canvas = document.getElementById('kalasham-canvas');
+    // ---------- 2. INTERACTIVE 3D CELESTIAL ORBITAL RINGS ----------
+    (function initOrbitalRings() {
+      const canvas = document.getElementById('constellation-stage');
       if (!canvas || typeof THREE === 'undefined') return;
 
       const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
@@ -1217,205 +1031,170 @@
 
       const scene = new THREE.Scene();
       const camera = new THREE.PerspectiveCamera(42, canvas.clientWidth / canvas.clientHeight, 0.1, 100);
-      camera.position.set(0, 0.8, 5.4);
+      camera.position.set(0, 0, 6.2);
 
-      const ambient = new THREE.AmbientLight(0xfff4d6, 0.85);
+      const ambient = new THREE.AmbientLight(0xffffff, 0.9);
       scene.add(ambient);
 
-      const keyLight = new THREE.PointLight(0xffd24c, 1.9, 20);
-      keyLight.position.set(3, 4, 4);
-      scene.add(keyLight);
+      const pointLight = new THREE.PointLight(0xffe4a3, 2.2, 20);
+      pointLight.position.set(4, 4, 5);
+      scene.add(pointLight);
 
-      const rimLight = new THREE.PointLight(0xff5533, 1.1, 20);
-      rimLight.position.set(-3, 2, -3);
-      scene.add(rimLight);
+      const astrolabe = new THREE.Group();
+      scene.add(astrolabe);
 
-      const kalashamGroup = new THREE.Group();
-      scene.add(kalashamGroup);
-
-      // Brass Kalasham Pot via LatheGeometry
-      const potPoints = [
-        new THREE.Vector2(0.0, -1.25),
-        new THREE.Vector2(0.55, -1.25),
-        new THREE.Vector2(0.42, -1.05),
-        new THREE.Vector2(0.95, -0.55),
-        new THREE.Vector2(1.02, -0.10),
-        new THREE.Vector2(0.75, 0.35),
-        new THREE.Vector2(0.45, 0.62),
-        new THREE.Vector2(0.62, 0.82),
-        new THREE.Vector2(0.54, 0.85)
-      ];
-      const potGeo = new THREE.LatheGeometry(potPoints, 48);
-      const brassMat = new THREE.MeshStandardMaterial({
-        color: 0xe6a825,
-        metalness: 0.78,
-        roughness: 0.22
+      const goldMat = new THREE.MeshStandardMaterial({
+        color: 0xe8cb91,
+        metalness: 0.85,
+        roughness: 0.18
       });
-      const potMesh = new THREE.Mesh(potGeo, brassMat);
-      kalashamGroup.add(potMesh);
 
-      // Kumkum Decorative Band around Kalasham
-      const bandGeo = new THREE.TorusGeometry(0.99, 0.045, 16, 48);
-      const kumkumMat = new THREE.MeshStandardMaterial({ color: 0xb8141e, roughness: 0.35 });
-      const bandMesh = new THREE.Mesh(bandGeo, kumkumMat);
-      bandMesh.rotation.x = Math.PI / 2;
-      bandMesh.position.y = -0.12;
-      kalashamGroup.add(bandMesh);
+      const silverMat = new THREE.MeshStandardMaterial({
+        color: 0xdbe6ff,
+        metalness: 0.8,
+        roughness: 0.25
+      });
 
-      // Sacred Coconut on top
-      const cocoGeo = new THREE.SphereGeometry(0.46, 32, 24);
-      cocoGeo.scale(0.92, 1.18, 0.92);
-      const cocoMat = new THREE.MeshStandardMaterial({ color: 0x6b3e1e, roughness: 0.75 });
-      const cocoMesh = new THREE.Mesh(cocoGeo, cocoMat);
-      cocoMesh.position.y = 1.05;
-      kalashamGroup.add(cocoMesh);
+      // Outer Astrolabe Ring
+      const ring1 = new THREE.Mesh(new THREE.TorusGeometry(1.75, 0.035, 16, 80), goldMat);
+      ring1.rotation.x = 0.45;
+      astrolabe.add(ring1);
 
-      // Mango Leaves ring
-      const leafGeo = new THREE.ConeGeometry(0.18, 0.72, 12);
-      const leafMat = new THREE.MeshStandardMaterial({ color: 0x1b7a3d, roughness: 0.45 });
-      for (let i = 0; i < 7; i++) {
-        const angle = (i / 7) * Math.PI * 2;
-        const leaf = new THREE.Mesh(leafGeo, leafMat);
-        leaf.position.set(Math.cos(angle) * 0.56, 0.92, Math.sin(angle) * 0.56);
-        leaf.rotation.z = -Math.cos(angle) * 0.72;
-        leaf.rotation.x = Math.sin(angle) * 0.72;
-        kalashamGroup.add(leaf);
+      // Second Interlocking Wedding Band
+      const ring2 = new THREE.Mesh(new THREE.TorusGeometry(1.32, 0.045, 16, 80), silverMat);
+      ring2.rotation.y = 0.65;
+      astrolabe.add(ring2);
+
+      // Inner Ring
+      const ring3 = new THREE.Mesh(new THREE.TorusGeometry(0.95, 0.03, 16, 64), goldMat);
+      ring3.rotation.x = -0.75;
+      astrolabe.add(ring3);
+
+      // Central Glowing Star Core
+      const core = new THREE.Mesh(
+        new THREE.OctahedronGeometry(0.32, 0),
+        new THREE.MeshStandardMaterial({ color: 0xfff3d6, emissive: 0x8a6d2f, metalness: 0.6, roughness: 0.1 })
+      );
+      astrolabe.add(core);
+
+      // Orbiting Star Pearls
+      const orbitDots = new THREE.Group();
+      astrolabe.add(orbitDots);
+      const dotGeo = new THREE.SphereGeometry(0.05, 12, 12);
+      const dotMat = new THREE.MeshBasicMaterial({ color: 0xfff3d6 });
+      for (let i = 0; i < 24; i++) {
+        const dot = new THREE.Mesh(dotGeo, dotMat);
+        const angle = (i / 24) * Math.PI * 2;
+        const r = 2.05;
+        dot.position.set(Math.cos(angle) * r, Math.sin(angle) * r * 0.4, Math.sin(angle) * r);
+        orbitDots.add(dot);
       }
 
-      // Sacred Halo Ring behind Kalasham
-      const haloGeo = new THREE.TorusGeometry(1.55, 0.025, 12, 64);
-      const haloMat = new THREE.MeshBasicMaterial({ color: 0xffd24c });
-      const haloMesh = new THREE.Mesh(haloGeo, haloMat);
-      haloMesh.position.set(0, 0.1, -0.5);
-      kalashamGroup.add(haloMesh);
+      // Touch & Mouse Drag Rotation
+      let dragging = false;
+      let lastX = 0;
+      let lastY = 0;
+      let rotVelX = 0.003;
+      let rotVelY = 0.007;
 
-      // Floating Talambralu Golden Pearls
-      const pearlGroup = new THREE.Group();
-      scene.add(pearlGroup);
-      const pearlGeo = new THREE.SphereGeometry(0.045, 10, 10);
-      const pearlMat = new THREE.MeshStandardMaterial({ color: 0xffe074, emissive: 0x664400 });
-      for (let i = 0; i < 42; i++) {
-        const p = new THREE.Mesh(pearlGeo, pearlMat);
-        const r = 1.4 + Math.random() * 1.1;
-        const theta = Math.random() * Math.PI * 2;
-        p.position.set(Math.cos(theta) * r, (Math.random() - 0.5) * 2.6, Math.sin(theta) * r);
-        pearlGroup.add(p);
-      }
-
-      // Drag interaction
-      let isDragging = false;
-      let prevX = 0;
-      let velY = 0.008;
-
-      const onDown = (x) => { isDragging = true; prevX = x; };
-      const onMove = (x) => {
-        if (!isDragging) return;
-        const dx = x - prevX;
-        velY = dx * 0.012;
-        kalashamGroup.rotation.y += velY;
-        prevX = x;
+      const startDrag = (x, y) => { dragging = true; lastX = x; lastY = y; };
+      const moveDrag = (x, y) => {
+        if (!dragging) return;
+        rotVelY = (x - lastX) * 0.01;
+        rotVelX = (y - lastY) * 0.01;
+        astrolabe.rotation.y += rotVelY;
+        astrolabe.rotation.x += rotVelX;
+        lastX = x;
+        lastY = y;
       };
-      const onUp = () => { isDragging = false; };
+      const endDrag = () => { dragging = false; };
 
-      canvas.addEventListener('mousedown', e => onDown(e.clientX));
-      window.addEventListener('mousemove', e => onMove(e.clientX));
-      window.addEventListener('mouseup', onUp);
+      canvas.addEventListener('mousedown', e => startDrag(e.clientX, e.clientY));
+      window.addEventListener('mousemove', e => moveDrag(e.clientX, e.clientY));
+      window.addEventListener('mouseup', endDrag);
 
-      canvas.addEventListener('touchstart', e => onDown(e.touches[0].clientX), { passive: true });
-      canvas.addEventListener('touchmove', e => onMove(e.touches[0].clientX), { passive: true });
-      canvas.addEventListener('touchend', onUp);
+      canvas.addEventListener('touchstart', e => startDrag(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
+      canvas.addEventListener('touchmove', e => moveDrag(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
+      canvas.addEventListener('touchend', endDrag);
 
-      function handleResize() {
+      function resizeStage() {
         const w = canvas.clientWidth;
         const h = canvas.clientHeight;
         renderer.setSize(w, h, false);
         camera.aspect = w / h;
         camera.updateProjectionMatrix();
       }
-      window.addEventListener('resize', handleResize);
-      handleResize();
+      window.addEventListener('resize', resizeStage);
+      resizeStage();
 
-      let clock = 0;
       function animate() {
         requestAnimationFrame(animate);
-        clock += 0.02;
-        if (!isDragging) {
-          velY += (0.008 - velY) * 0.05;
-          kalashamGroup.rotation.y += velY;
+        if (!dragging) {
+          rotVelY += (0.007 - rotVelY) * 0.04;
+          rotVelX += (0.002 - rotVelX) * 0.04;
+          astrolabe.rotation.y += rotVelY;
+          astrolabe.rotation.x += rotVelX;
         }
-        kalashamGroup.position.y = Math.sin(clock) * 0.08;
-        pearlGroup.rotation.y -= 0.004;
+        ring1.rotation.z += 0.004;
+        ring2.rotation.x -= 0.005;
+        core.rotation.y -= 0.015;
         renderer.render(scene, camera);
       }
       animate();
     })();
 
-    // ---------- MUHURTHAM COUNTDOWN (DEC 19, 2026 04:35 AM IST) ----------
+    // ---------- 3. LIVE COUNTDOWN (DEC 19, 2026 04:35 AM IST) ----------
     (function startCountdown() {
-      // Friday Dec 18 Night 4:35 hrs (Early hours of Saturday Dec 19, 2026)
       const target = new Date('2026-12-19T04:35:00+05:30').getTime();
-
-      function update() {
-        const now = Date.now();
-        const diff = Math.max(0, target - now);
-        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-        const mins = Math.floor((diff / (1000 * 60)) % 60);
-        const secs = Math.floor((diff / 1000) % 60);
-
-        document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
-        document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
-        document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
-        document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+      function tick() {
+        const diff = Math.max(0, target - Date.now());
+        document.getElementById('cd-days').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+        document.getElementById('cd-hours').textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
+        document.getElementById('cd-mins').textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
+        document.getElementById('cd-secs').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
       }
-      update();
-      setInterval(update, 1000);
+      tick();
+      setInterval(tick, 1000);
     })();
 
-    // ---------- CALENDAR .ICS DOWNLOADER ----------
+    // ---------- 4. CALENDAR .ICS EXPORT ----------
     function downloadICS(type) {
-      let ics = '';
-      let filename = '';
-      if (type === 'vindu') {
-        filename = 'Bodasingi-Wedding-Vindu-Lunch.ics';
-        ics = [
-          'BEGIN:VCALENDAR',
-          'VERSION:2.0',
-          'BEGIN:VEVENT',
-          'DTSTART:20261216T063000Z',
-          'DTEND:20261216T103000Z',
-          'SUMMARY:Bodasingi Wedding Feast (Lunch) - Mohana Sai & Lakshmi Chaitanya',
-          'LOCATION:B.C. Colony, Cheluru Village, Vizianagaram Mandal & Dist.',
-          'DESCRIPTION:Traditional Wedding Feast hosted by Sri. Bodasingi Krishna & Smt. Satyavathi.',
-          'END:VEVENT',
-          'END:VCALENDAR'
-        ].join('\r\n');
-      } else {
-        filename = 'Bodasingi-Wedding-Sumuhurtham.ics';
-        ics = [
-          'BEGIN:VCALENDAR',
-          'VERSION:2.0',
-          'BEGIN:VEVENT',
-          'DTSTART:20261218T230500Z',
-          'DTEND:20261219T013000Z',
-          'SUMMARY:Sumuhurtham: Mohana Sai & Lakshmi Chaitanya',
-          'LOCATION:Usha Convention, Pattabi Complex, Gajapathinagaram Mandalam, Vizianagaram Dist.',
-          'DESCRIPTION:Auspicious Wedding Sumuhurtham at 4:35 AM (Friday Dec 18 night / early hours of Saturday Dec 19, 2026).',
-          'END:VEVENT',
-          'END:VCALENDAR'
-        ].join('\r\n');
-      }
+      const ics = type === 'lunch'
+        ? [
+            'BEGIN:VCALENDAR',
+            'VERSION:2.0',
+            'BEGIN:VEVENT',
+            'DTSTART:20261216T063000Z',
+            'DTEND:20261216T103000Z',
+            'SUMMARY:Wedding Feast - Mohan & Chaitanya',
+            'LOCATION:B.C. Colony, Cheluru Village, Vizianagaram',
+            'DESCRIPTION:Wedding Feast hosted by Sri. Bodasingi Krishna & Smt. Satyavathi.',
+            'END:VEVENT',
+            'END:VCALENDAR'
+          ].join('\r\n')
+        : [
+            'BEGIN:VCALENDAR',
+            'VERSION:2.0',
+            'BEGIN:VEVENT',
+            'DTSTART:20261218T230500Z',
+            'DTEND:20261219T013000Z',
+            'SUMMARY:Sumuhurtham - Mohan weds Chaitanya',
+            'LOCATION:Usha Convention, Pattabi Complex, Gajapathinagaram, Vizianagaram',
+            'DESCRIPTION:Wedding Sumuhurtham at 4:35 AM (Friday Dec 18 night / early hours of Dec 19, 2026).',
+            'END:VEVENT',
+            'END:VCALENDAR'
+          ].join('\r\n');
 
       const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = filename;
+      a.download = type === 'lunch' ? 'Mohan-Chaitanya-Feast.ics' : 'Mohan-Chaitanya-Wedding.ics';
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      showToast('📅 Calendar invite downloaded!');
+      showToast('📅 Event saved to calendar');
     }
   </script>
 </body>
